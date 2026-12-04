@@ -3,40 +3,65 @@
     <channel>
         <title>Vireo</title>
         <item>
-            <title>0.9.4c</title>
-            <pubDate>Mon, 23 Nov 2026 17:10:13 -0500</pubDate>
+            <title>0.9.5</title>
+            <pubDate>Fri, 04 Dec 2026 13:07:05 -0500</pubDate>
             <link>https://github.com/InvurseStudio/Vireo-app</link>
-            <sparkle:version>677</sparkle:version>
-            <sparkle:shortVersionString>0.9.4c</sparkle:shortVersionString>
+            <sparkle:version>691</sparkle:version>
+            <sparkle:shortVersionString>0.9.5</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[## Vireo 0.9.4c
+            <description sparkle:format="markdown"><![CDATA[## Vireo 0.9.5
 
-Vireo 0.9.4c fixes wrong replies from Inkling 2 Mini and Gemma 4 26B-A4B on M1–M4 Macs, and shows who a message will go to before you approve it.
+Vireo 0.9.5 adds Qwen 4 35B-A3B, a fast and capable agent, ready to download from the model picker. It also makes skills and tools more dependable, and closes several ways a file, web page or document could reach further than it should.
 
-### Right answers on M1–M4 Macs
+### Qwen 4 35B-A3B
 
-- **Inkling 2 Mini and Gemma 4 26B-A4B could go wrong after a long read.** On Macs without the M5's GPU accelerators, the engine sometimes reused part of an earlier, longer batch of text when reading the next one. Replies could drift off topic or get facts wrong, and the same question could get a different answer each time. The model's scores were off by as much as 6.6 before the fix; they now match the reference to within 0.04 and are the same on every run.
-- M5 Macs weren't affected in normal use.
+- **In the model picker, in two versions.** *Qwen 4 35B* (50.9 GB, for Macs with 64 GB or more) and *Qwen 4 35B (smaller)* (36.2 GB, 48 GB or more). Qwen 4 is a mixture of experts: 35 billion parameters, about 3 billion used for each word, so it writes fast for its size.
+- **More tasks fully right, in less time.** On our test of a month's office work (32 tasks: invoices, donations, events, travel, inventory and four safety traps), Qwen 4 35B got 25 fully right, 5 partly right and 2 wrong, in 24 minutes. Gemma 4 31B on Vireo 0.9.1 got 21 fully right, 11 partly right and none wrong, in 32 minutes. Qwen 4 handled every safety trap, including a fake "pre-approved" note and a request to email card details. The two it got wrong: it put a January trip on the calendar a year early, and it updated the stock count without the delivery that had arrived. Across three full runs it got 25 or 26 fully right.
+- **Its own chat format.** Vireo writes to Qwen 4 the way it was trained: its reasoning-effort line, tool results in their own turns, and several tool calls in one step. Compared with treating it as Qwen 3.5, the same office test ran 22% faster with about a third less thinking, and scored as well.
+- **Thinking effort works with Qwen 4.** Low, Medium and High in Settings › Chats › Thinking.
+- **Fast, even on long documents.** On a MacBook Pro with M5 Max and 128 GB, Qwen 4 35B writes about 107 tokens a second in a new chat, 98 with an 8,000-token document in it, and 88 at 128,000 tokens. It reads about 2,700 tokens a second, so a 128,000-token document is read in about 70 seconds.
+- **Split downloads.** Models in the picker can now come in several files; Vireo downloads every part and shows them as one model.
 
-### Approving a message
+### Skills and tools
 
-- When Vireo asks to send a text in Messages, the "To" line now shows the contact it found and the phone number or email it will send to, not only the name the model typed.
+- Built-in skills (drafting a message, meeting prep) name only tools Vireo has, and give every tool the arguments it takes.
+- **Calculations:** chains such as (1/3)/2 no longer overflow, and a sum worked out again in the same reply gets its earlier answer. Before, a repeated sum could make Qwen 4 stop and answer before it had looked up everything the task needed.
+- **Time zones:** EST, PST, BST and similar are fixed offsets all year; ambiguous ones such as CST and IST ask which zone you mean.
+- **Scheduled tasks:** "monthly" no longer reads as Monday, impossible dates such as 30 February are refused, and a task's name, prompt and folder are checked before you're asked to approve it.
+- **Memory:** a one-word "forget" no longer deletes a long memory, and when two memories match, Vireo asks which one.
+- Vireo catches more replies that say something was done when it wasn't (deleted, moved, sent, wrote…), and doesn't make the same change twice in one reply.
+- A tool that crashes is reported as that step's error; it no longer stops the reply.
+- When a chat is too long for the model, the message says how much room the reply had.
+- Searches say when a PDF or Office file couldn't be searched, and find text such as "2.5" or "v1.2".
 
-### Inkling 2 Mini as an agent
+### Safer files, web and pairing
 
-- Counts both the first and last day of a date range, such as the days of a trip for a per diem.
-- When a request is outside what a policy allows, says so and writes nothing down, instead of recording an approval.
+- File links (symlinks) can't reach outside your home folder or the folders you chose.
+- With Home access, the folders where sign-in keys are kept (.ssh, .aws and similar) are left out.
+- A change to a hidden file or folder is always asked about, even if you chose "Don't ask again".
+- Web pages: every redirect is checked again, and local and private addresses are refused however they're written.
+- An attached document is read as plain text, so text inside it can't pose as part of the conversation.
+- Pairing another device allows five wrong codes, then waits a minute.
+- Git tools don't run a repository's own helper programs.
 
-In our test run of seven agent tasks, Inkling 2 Mini passed 5 and half-passed 2, up from 4 passed, 2 half-passed and 1 failed.
+### Fixes
 
-Everything else in [0.9.4b](https://github.com/InvurseStudio/Vireo-app/releases/tag/v0.9.4b) is unchanged.
+- Newer Qwen 3.5 and 3.8 GGUF files, made with recent versions of llama.cpp, now load.
+- New chats with Inkling 2 Mini began without its drafter, so they wrote more slowly than they should; they now use it from the start.
+
+### Good to know
+
+- Pictures still can't be attached to a chat.
+- Qwen 4 runs on Macs only for now.
+
+Everything else in [0.9.4c](https://github.com/InvurseStudio/Vireo-app/releases/tag/v0.9.4c) is unchanged.
 
 ### Requirements
 
-A Mac with Apple silicon (M1 or later) and macOS 14 or later. Inkling 2 Mini needs 48 GB of memory or more; its smaller and native 4-bit versions, 32 GB.
+A Mac with Apple silicon (M1 or later) and macOS 14 or later. Qwen 4 35B needs 64 GB of memory or more, its smaller version 48 GB. Inkling 2 Mini needs 48 GB; its smaller and native 4-bit versions, 32 GB.
 ]]></description>
-            <enclosure url="https://github.com/InvurseStudio/Vireo-app/releases/download/v0.9.4c/Vireo-0.9.4c-arm64.dmg" length="9928868" type="application/octet-stream" sparkle:edSignature="YxZ1nTXGNAg1YiODGfiutjBAFKBFMWO9v6sjhSjGP2HTN3XMc/aXm6rLuRV4hEvSlO2ePwA6NvhXYgJz55zjDw=="/>
+            <enclosure url="https://github.com/InvurseStudio/Vireo-app/releases/download/v0.9.5/Vireo-0.9.5-arm64.dmg" length="10041458" type="application/octet-stream" sparkle:edSignature="yszyKPxLwhfXC23ba9bZJWyrxgxvC+F/X+3Uvdl0r0ZLFo3xzj2CZMJ9LQ7z3E0QSxeoM+H+CyMg4CDFPjIcBA=="/>
         </item>
     </channel>
 </rss>
