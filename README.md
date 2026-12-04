@@ -8,7 +8,7 @@
   <strong>The private AI agent that does real work on your Mac.</strong><br>
   Hand it a job, not just a question. It works through your files, plans the steps,<br>
   checks its work and asks before it changes anything.<br>
-  Open models like Gemma 4, Qwen 3.5 and Inkling 2 Mini, on Vireo's own engine, Syrinx. Nothing leaves your Mac.
+  Open models like Gemma 4, Qwen 4 and Inkling 2 Mini, on Vireo's own engine, Syrinx. Nothing leaves your Mac.
 </p>
 
 <p align="center">
@@ -25,11 +25,12 @@
 
 ---
 
-## Latest: Vireo 0.9.4c
+## Latest: Vireo 0.9.5
 
-Right answers on M1–M4 Macs: Inkling 2 Mini and Gemma 4 26B-A4B no longer go wrong after a
-long read. Message approvals show the number a text will go to, and Inkling is better at date
-ranges and policy limits. [Release notes](../../releases/tag/v0.9.4c).
+Qwen 4 35B-A3B, ready to download in two versions, with its own chat format and several
+tool calls a step: 25 of 32 office tasks fully right in 24 minutes. Skills and tools are more
+dependable, and files, web pages and attachments are kept to what you allowed.
+[Release notes](../../releases/tag/v0.9.5).
 
 ## An agent, not just a chat window
 
@@ -84,8 +85,8 @@ recommends. One small app, nothing else to install.
 <td valign="top">
 
 ### 🔎 Pick your model
-Gemma 4, Qwen 3.5 and Inkling 2 Mini are tested and tuned for agent work; Inkling needs
-a Mac with 32 GB or more. Search Hugging Face from
+Gemma 4, Qwen 3.5, Qwen 4 and Inkling 2 Mini are tested and tuned for agent work; Inkling
+needs a Mac with 32 GB or more, Qwen 4 48 GB. Search Hugging Face from
 the app for other GGUF models, see at a glance whether one fits your Mac, or add a
 folder of models you already have, such as an LM Studio library.
 
@@ -182,9 +183,12 @@ These are the ones Vireo is tested and tuned on:
 | Qwen 3.5 9B | ~5.7 GB |
 | Inkling 2 Mini (smaller), for 32 GB Macs | ~17.6 GB |
 | Inkling 2 Mini, for 48 GB Macs | ~28 GB |
+| Qwen 4 35B (smaller), for 48 GB Macs | ~36 GB |
+| Qwen 4 35B, for 64 GB Macs | ~51 GB |
 
 Inkling 2 Mini is Thinking Machines' mixture-of-experts model: 26B in all, with only
-3.4B working on each word, so it's quick for its size. For agent jobs on your own files,
+3.4B working on each word, so it's quick for its size. Qwen 4 35B-A3B works the same way,
+with about 3B of 35B on each word. For agent jobs on your own files,
 larger models do noticeably better. Vireo also runs Gemma 4 26B and 31B, Qwen 3.8 27B and
 Muse Glimmer 30B, which suit Macs with 48 GB of memory or more.
 
@@ -273,7 +277,7 @@ No. Running models locally needs Apple silicon (M1 or later).
 <summary><strong>Can I use my own models?</strong></summary>
 
 Yes, in GGUF format. Search Hugging Face from the app, or add a folder of models you
-already have. Vireo runs Gemma 4, Qwen 3.5 and 3.8, Inkling 2, Muse Glimmer and Llama
+already have. Vireo runs Gemma 4, Qwen 3.5, 3.8 and 4, Inkling 2, Muse Glimmer and Llama
 models; others are hidden from the model picker.
 
 </details>
