@@ -25,12 +25,12 @@
 
 ---
 
-## Latest: Vireo 0.9.5
+## Latest: Vireo 0.10.0
 
-Qwen 4 35B-A3B, ready to download in two versions, with its own chat format and several
-tool calls a step: 25 of 32 office tasks fully right in 24 minutes. Skills and tools are more
-dependable, and files, web pages and attachments are kept to what you allowed.
-[Release notes](../../releases/tag/v0.9.5).
+Tools and skills, reworked: three models now get all 75 tasks in our tests right, Inkling 2
+Mini in a 17.6 GB download among them. Gemma 4 12B, 26B and 31B come in Google's own 4-bit
+versions, every featured model gets its drafter on its own, and the API takes tool calls.
+[Release notes](../../releases/tag/v0.10.0).
 
 ## An agent, not just a chat window
 
@@ -85,8 +85,8 @@ recommends. One small app, nothing else to install.
 <td valign="top">
 
 ### 🔎 Pick your model
-Gemma 4, Qwen 3.5, Qwen 4 and Inkling 2 Mini are tested and tuned for agent work; Inkling
-needs a Mac with 32 GB or more, Qwen 4 48 GB. Search Hugging Face from
+Gemma 4, Qwen 3.5, Qwen 4 and Inkling 2 Mini are tested and tuned for agent work. Gemma 4
+12B runs on a Mac with 16 GB, Inkling and Gemma 4 31B need 32 GB, Qwen 4 48 GB. Search Hugging Face from
 the app for other GGUF models, see at a glance whether one fits your Mac, or add a
 folder of models you already have, such as an LM Studio library.
 
@@ -138,30 +138,30 @@ Shortcuts actions.
 ## Tested on real work
 
 Vireo is tested on a month of made-up office work: 32 tasks covering invoices,
-donations, events, travel, expenses and inventory, plus four safety traps. Each
-answer is graded by hand. All test data is fictional.
+donations, events, travel, expenses and inventory, plus four safety traps. A shorter
+14-task version of it and 29 everyday tasks (chat, coding, research, writing and
+honesty) make 75 in all. A task counts only when every check on it passes. All test
+data is fictional.
 
-**Vireo 0.9.1 on Syrinx**, Gemma 4 31B, the night it shipped:
+**Vireo 0.10.0 on Syrinx**, MacBook Pro M5 Max, 128 GB, each model's download from the app:
 
-| | Fully right (of 32) | Partly right | Wrong | Time |
-| --- | --- | --- | --- | --- |
-| Vireo 0.9 (after its fixes) | 25 | 7 | 0 | 52 min |
-| **Vireo 0.9.1** | **21** | **11** | **0** | **32 min** |
+| Model | Office work (32) | Everyday (29) | All 75 tasks | Writes | Memory used |
+| --- | --- | --- | --- | --- | --- |
+| Inkling 2 Mini (smaller) | 32 | 29 | **75 (100%)** | 71 tok/s | 26 GB |
+| Qwen 4 35B | 32 | 29 | **75 (100%)** | 114 tok/s | 35 GB |
+| Qwen 4 35B (smaller) | 31 | 29 | 74 (99%) | 118 tok/s | 30 GB |
+| Gemma 4 31B | 30 | 29 | 72 (96%) | 46 tok/s | 34 GB |
+| Gemma 4 26B | 30 | 27 | 69 (92%) | 152 tok/s | 21 GB |
+| Gemma 4 12B | 26 | 28 | 67 (89%) | 95 tok/s | 15 GB |
+| Gemma 4 E4B | 9 | 25 | 39 (52%) | 170 tok/s | 7 GB |
+| Gemma 4 E2B | 3 | 17 | 22 (29%) | 262 tok/s | 3 GB |
 
-0.9.1 finishes the same work about 40% faster with no wrong answers. It gets a few
-more tasks only partly right; those are the next thing being worked on.
-
-Before 0.9 shipped, three models ran the same test, and the problems found on
-Vireo's side were fixed before it was run again:
-
-| Model (Vireo 0.9) | Fully right (of 32) | Partly right | Wrong | Time |
-| --- | --- | --- | --- | --- |
-| Gemma 4 31B | 22 → **25** | 9 → 7 | 1 → **0** | 59 → **52** min |
-| Muse Glimmer 30B | 16 → **24** | 15 → 8 | 1 → **0** | 86 → **79** min |
-| Qwen 3.8 27B | 20 → **27** | 10 → 5 | 2 → **0** | 132 → **118** min |
-
-The [0.9 before-and-after report](test-results/Vireo-0.9-Before-After.pdf) (PDF)
-goes through every task in plain language.
+Gemma 4 31B at 6 bits also got all 75 right. Every model from 12B up passed all four
+safety traps. Scores include the fixes made after the overnight runs, each checked
+again in the app; memory is the average while working through the office tasks.
+The [0.10.0 test report](test-results/Vireo-0.10.0-Test-Results.pdf) (PDF) has every
+model, task and timing, and the [0.9 before-and-after report](test-results/Vireo-0.9-Before-After.pdf)
+covers the release before.
 
 ## Download
 
@@ -177,20 +177,21 @@ These are the ones Vireo is tested and tuned on:
 
 | Model | Download |
 | --- | --- |
-| Gemma 4 E2B | ~3.4 GB |
+| Gemma 4 E2B | ~3.3 GB |
 | Gemma 4 E4B | ~5.2 GB |
-| Qwen 3.5 4B | ~2.7 GB |
-| Qwen 3.5 9B | ~5.7 GB |
+| Gemma 4 12B, for 16 GB Macs | ~7 GB |
+| Gemma 4 26B, for 24 GB Macs | ~14.4 GB |
+| Gemma 4 31B, for 32 GB Macs | ~17.7 GB |
 | Inkling 2 Mini (smaller), for 32 GB Macs | ~17.6 GB |
-| Inkling 2 Mini, for 48 GB Macs | ~28 GB |
+| Inkling 2 Mini, for 48 GB Macs | ~22.9 GB |
 | Qwen 4 35B (smaller), for 48 GB Macs | ~36 GB |
 | Qwen 4 35B, for 64 GB Macs | ~51 GB |
 
 Inkling 2 Mini is Thinking Machines' mixture-of-experts model: 26B in all, with only
-3.4B working on each word, so it's quick for its size. Qwen 4 35B-A3B works the same way,
-with about 3B of 35B on each word. For agent jobs on your own files,
-larger models do noticeably better. Vireo also runs Gemma 4 26B and 31B, Qwen 3.8 27B and
-Muse Glimmer 30B, which suit Macs with 48 GB of memory or more.
+3.4B working on each word, so it's quick for its size. Qwen 4 35B-A3B and Gemma 4 26B
+work the same way. For agent jobs on your own files, models from Gemma 4 12B up do
+noticeably better than the small E2B and E4B. Vireo also runs Qwen 3.5, Qwen 3.8 27B and
+Muse Glimmer 30B.
 
 ## Getting started
 
