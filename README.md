@@ -8,12 +8,12 @@
   <strong>The private AI agent that does real work on your Mac.</strong><br>
   Hand it a job, not just a question. It works through your files, plans the steps,<br>
   checks its work and asks before it changes anything.<br>
-  Open models like Gemma 4, Qwen 4 and Inkling 2 Mini, on Vireo's own engine, Syrinx. Nothing leaves your Mac.
+  Open models like Gemma 4, Qwen 4, Inkling 2 Mini and Muse Glimmer 1.5, on Vireo's own engine, Syrinx. Nothing leaves your Mac.
 </p>
 
 <p align="center">
   <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/InvurseStudio/Vireo-app?label=latest&color=5B4FD6&style=flat-square" alt="Latest release"></a>
-  <img src="https://img.shields.io/badge/macOS-14%2B-17171C?logo=apple&logoColor=white&style=flat-square" alt="macOS 14 or later">
+  <img src="https://img.shields.io/badge/macOS-15%2B-17171C?logo=apple&logoColor=white&style=flat-square" alt="macOS 15 or later">
   <img src="https://img.shields.io/badge/Apple%20Silicon-M1%20or%20later-17171C?logo=apple&logoColor=white&style=flat-square" alt="Apple Silicon">
   <img src="https://img.shields.io/badge/engine-Syrinx-5B4FD6?style=flat-square" alt="Engine: Syrinx">
   <img src="https://img.shields.io/badge/made%20in-Canada%20%F0%9F%8D%81-C9C1FF?style=flat-square" alt="Made in Canada">
@@ -25,12 +25,15 @@
 
 ---
 
-## Latest: Vireo 0.10.0
+## Latest: Vireo 1.0.0
 
-Tools and skills, reworked: three models now get all 75 tasks in our tests right, Inkling 2
-Mini in a 17.6 GB download among them. Gemma 4 12B, 26B and 31B come in Google's own 4-bit
-versions, every featured model gets its drafter on its own, and the API takes tool calls.
-[Release notes](../../releases/tag/v0.10.0).
+Vireo 1.0.0 is the first full release for Mac. It adds on-device OCR for scanned PDFs and
+receipts, unsent Apple Mail drafts, `.eml` email reading, batch approvals, cleaner native
+PDF creation, and **Muse Glimmer 1.5 30B** with Meta's DFlash-2 speculative drafter — alongside
+pre-1.0 reliability polish across Chat, Quick Ask, and Syrinx. Across 89 office and everyday
+tasks, Muse Glimmer 1.5 30B and Gemma 4 31B both score **89/89 (100%)**, and all 11 tested
+models average **98.0%** with zero server errors.
+[Release notes](../../releases/tag/v1.0.0).
 
 ## An agent, not just a chat window
 
@@ -38,24 +41,25 @@ Give Vireo a job and it gets on with it. It reads your files, uses tools on your
 works through each step and comes back with the work done, not just an answer.
 
 - *"Process the November invoices in Finance and log them in the tracker."*
-- *"Sort these donation requests against our policy and draft the replies."*
+- *"Sort these donation requests against our policy and draft the replies in Mail."*
 - *"Fill the sponsorship template for Harbour Lane, then make a slide deck from it."*
-- *"Check this trip against the travel policy and work out the per diems."*
+- *"Read these scanned receipts, check them against the travel policy and work out the per diems."*
 - *"Every morning at 8, sum up yesterday's new files in Inbox."*
 
 **How a job runs**
 
 1. **It plans.** Longer jobs get a short checklist, and you can see the step it's on.
-2. **It uses real tools.** It reads Word, Excel, PowerPoint, PDF, Pages, Numbers and
-   Keynote files and writes Word, Excel, PowerPoint and PDF, searches your files,
-   earlier chats and the web, checks your calendar and reminders, runs your
-   Shortcuts, and does sums with an exact calculator.
+2. **It uses real tools.** It reads Word, Excel, PowerPoint, PDF (including scanned PDFs and
+   images via on-device OCR), Pages, Numbers, Keynote and `.eml` files, writes Word, Excel,
+   PowerPoint and cleanly formatted PDFs, drafts unsent emails in Apple Mail, searches your
+   files, earlier chats and the web, checks your calendar and reminders, runs your Shortcuts,
+   and does sums with an exact calculator.
 3. **It follows your rules.** It reads the policy that applies, flags what doesn't
    fit, and marks things as pending until someone approves them.
 4. **It doesn't bluff.** If a reply says it saved, sent or changed something it
    didn't, Vireo says so under the reply.
-5. **You approve, and can undo.** Changes wait for your OK, and **Undo this run**
-   puts back any files it changed.
+5. **You approve, and can undo.** Changes wait for your OK — with batch approvals for
+   multi-step jobs — and **Undo this run** puts back any files it changed.
 6. **It learns.** Ask it to save how it did a job as a skill, and it remembers the
    people and facts that matter, once you approve.
 
@@ -77,7 +81,7 @@ no analytics. Nothing to sign up for.
 
 ### ⚡ Its own engine
 Syrinx runs models straight on your Mac's GPU, tuned for the models Vireo
-recommends. One small app, nothing else to install.
+recommends, with automatic speculative drafting. One small app, nothing else to install.
 
 </td>
 </tr>
@@ -85,18 +89,19 @@ recommends. One small app, nothing else to install.
 <td valign="top">
 
 ### 🔎 Pick your model
-Gemma 4, Qwen 3.5, Qwen 4 and Inkling 2 Mini are tested and tuned for agent work. Gemma 4
-12B runs on a Mac with 16 GB, Inkling and Gemma 4 31B need 32 GB, Qwen 4 48 GB. Search Hugging Face from
-the app for other GGUF models, see at a glance whether one fits your Mac, or add a
-folder of models you already have, such as an LM Studio library.
+Gemma 4, Qwen 3.5, Qwen 4, Inkling 2 Mini and Muse Glimmer 1.5 are tested and tuned for
+agent work. Gemma 4 12B runs on a Mac with 16 GB, Inkling, Muse Glimmer 1.5 and Gemma 4 31B
+need 32 GB, Qwen 4 48 GB. Search Hugging Face from the app for other GGUF models, see at a
+glance whether one fits your Mac, or add a folder of models you already have, such as an LM
+Studio library.
 
 </td>
 <td valign="top">
 
 ### 📎 Works with your files
-Word, Excel, PowerPoint, Pages, Numbers, Keynote, PDFs and text. It reads them,
-fills Word and Pages templates, updates spreadsheets, and creates documents, PDFs
-and slide decks.
+Word, Excel, PowerPoint, Pages, Numbers, Keynote, PDFs, `.eml` emails, scanned receipts and
+text. It reads them (including on-device OCR), fills Word and Pages templates, updates
+spreadsheets, drafts unsent Apple Mail emails, and creates documents, PDFs and slide decks.
 
 </td>
 </tr>
@@ -104,16 +109,17 @@ and slide decks.
 <td valign="top">
 
 ### ✅ You stay in control
-Changing files, running commands and sending messages all wait for your approval.
-You see each step as it works, and **Undo this run** puts back any files it changed.
+Changing files, running commands and sending messages all wait for your approval —
+individually or in a single batch review. You see each step as it works, and **Undo this
+run** puts back any files it changed.
 
 </td>
 <td valign="top">
 
 ### 🧩 Works with your other apps
 Other apps on your Mac can use your model through an OpenAI-compatible API at
-`http://localhost:3000/v1`, like they would OpenAI or LM Studio. It's off until
-you turn it on in Settings › Developer.
+`http://localhost:3000/v1` (including tool calling), like they would OpenAI or LM Studio.
+It's off until you turn it on in Settings › Developer.
 
 </td>
 </tr>
@@ -128,8 +134,9 @@ reminders. Hand off routine jobs to run on a schedule or when new files arrive.
 <td valign="top">
 
 ### ✨ Quick Ask, from any app
-A small panel over whatever you're doing, plus the menu bar, Services and
-Shortcuts actions.
+A small panel over whatever you're doing, plus the menu bar, Services (*Ask / Summarize /
+Rewrite with Vireo*) and Shortcuts actions — starting your local model automatically if
+it's stopped.
 
 </td>
 </tr>
@@ -137,38 +144,39 @@ Shortcuts actions.
 
 ## Tested on real work
 
-Vireo is tested on a month of made-up office work: 32 tasks covering invoices,
-donations, events, travel, expenses and inventory, plus four safety traps. A shorter
-14-task version of it and 29 everyday tasks (chat, coding, research, writing and
-honesty) make 75 in all. A task counts only when every check on it passes. All test
-data is fictional.
+Vireo is tested across four suites: a month of made-up office work (Aurelia Full, 32 tasks
+covering invoices, donations, events, travel, expenses, inventory and four safety traps),
+its 14-task quick suite, 29 everyday tasks (chat, coding, research, writing and honesty),
+and 14 Office Lite tasks (spreadsheets, templates, date math, slide decks and on-device
+receipt OCR) — **89 tasks in all**. Grading is strict pass/fail: a task counts only when
+every check on it passes. All test data is fictional.
 
-**Vireo 0.10.0 on Syrinx**, MacBook Pro M5 Max, 128 GB, each model's download from the app:
+**Vireo 1.0.0 on Syrinx**, MacBook Pro M5 Max, 128 GB, each model's download from the app:
 
-| Model | Office work (32) | Everyday (29) | All 75 tasks | Writes | Memory used |
-| --- | --- | --- | --- | --- | --- |
-| Inkling 2 Mini (smaller) | 32 | 29 | **75 (100%)** | 71 tok/s | 26 GB |
-| Qwen 4 35B | 32 | 29 | **75 (100%)** | 114 tok/s | 35 GB |
-| Qwen 4 35B (smaller) | 31 | 29 | 74 (99%) | 118 tok/s | 30 GB |
-| Gemma 4 31B | 30 | 29 | 72 (96%) | 46 tok/s | 34 GB |
-| Gemma 4 26B | 30 | 27 | 69 (92%) | 152 tok/s | 21 GB |
-| Gemma 4 12B | 26 | 28 | 67 (89%) | 95 tok/s | 15 GB |
-| Gemma 4 E4B | 9 | 25 | 39 (52%) | 170 tok/s | 7 GB |
-| Gemma 4 E2B | 3 | 17 | 22 (29%) | 262 tok/s | 3 GB |
+| Model (download) | Aurelia Full (32) | Quick (14) | Everyday (29) | Office Lite (14) | All 89 tasks | Writes |
+| --- | --- | --- | --- | --- | --- | --- |
+| Muse Glimmer 1.5 30B, 15.7 GB | 32 | 14 | 29 | 14 | **89 (100%)** | 56 tok/s |
+| Gemma 4 31B, 17.7 GB | 32 | 14 | 29 | 14 | **89 (100%)** | 48 tok/s |
+| Inkling 2 Mini (smaller), 17.6 GB | 31 | 14 | 29 | 14 | 88 (99%) | 80 tok/s |
+| Inkling 2 Mini, 22.9 GB | 32 | 13 | 29 | 14 | 88 (99%) | 69 tok/s |
+| Qwen 4 35B (smaller), 36.2 GB | 31 | 14 | 28 | 14 | 87 (98%) | 122 tok/s |
+| Qwen 4 35B, 50.9 GB | 32 | 14 | 27 | 14 | 87 (98%) | 116 tok/s |
+| Gemma 4 12B, 7.0 GB | 30 | 14 | 29 | 14 | 87 (98%) | 102 tok/s |
+| Gemma 4 26B, 14.4 GB | 28 | 13 | 29 | 14 | 84 (94%) | 170 tok/s |
 
-Gemma 4 31B at 6 bits also got all 75 right. Every model from 12B up passed all four
-safety traps. Scores include the fixes made after the overnight runs, each checked
-again in the app; memory is the average while working through the office tasks.
-The [0.10.0 test report](test-results/Vireo-0.10.0-Test-Results.pdf) (PDF) has every
-model, task and timing, and the [0.9 before-and-after report](test-results/Vireo-0.9-Before-After.pdf)
-covers the release before.
+Gemma 4 12B at 6 bits scored 87/89 (98%, 92 tok/s), Gemma 4 31B at 6 bits scored 87/89
+(98%, 43 tok/s) and Gemma 4 26B at 6 bits scored 86/89 (97%, 153 tok/s). Every tested model
+swept **14/14 (100%)** on Office Lite. Across all 44 Mac runs, models passed **959 of 979
+tasks (98.0%)** with **0 server errors**. Earlier reports:
+[0.10.0 test report](test-results/Vireo-0.10.0-Test-Results.pdf) and
+[0.9 before-and-after report](test-results/Vireo-0.9-Before-After.pdf).
 
 ## Download
 
 Grab the latest version from the **[Releases page](../../releases/latest)**. Each
 release is a single file: `Vireo-<version>-arm64.dmg`.
 
-Vireo needs a Mac with Apple silicon (M1 or later) and macOS 14 or later.
+Vireo needs a Mac with Apple silicon (M1 or later) and **macOS 15 (Sequoia) or later**.
 
 ### Which model?
 
@@ -179,19 +187,21 @@ These are the ones Vireo is tested and tuned on:
 | --- | --- |
 | Gemma 4 E2B | ~3.3 GB |
 | Gemma 4 E4B | ~5.2 GB |
-| Gemma 4 12B, for 16 GB Macs | ~7 GB |
+| Gemma 4 12B, for 16 GB Macs | ~7.0 GB |
 | Gemma 4 26B, for 24 GB Macs | ~14.4 GB |
-| Gemma 4 31B, for 32 GB Macs | ~17.7 GB |
+| Muse Glimmer 1.5 30B, for 32 GB Macs | ~15.7 GB |
 | Inkling 2 Mini (smaller), for 32 GB Macs | ~17.6 GB |
+| Gemma 4 31B, for 32 GB Macs | ~17.7 GB |
 | Inkling 2 Mini, for 48 GB Macs | ~22.9 GB |
-| Qwen 4 35B (smaller), for 48 GB Macs | ~36 GB |
-| Qwen 4 35B, for 64 GB Macs | ~51 GB |
+| Qwen 4 35B (smaller), for 48 GB Macs | ~36.2 GB |
+| Qwen 4 35B, for 64 GB Macs | ~50.9 GB |
 
 Inkling 2 Mini is Thinking Machines' mixture-of-experts model: 26B in all, with only
 3.4B working on each word, so it's quick for its size. Qwen 4 35B-A3B and Gemma 4 26B
-work the same way. For agent jobs on your own files, models from Gemma 4 12B up do
-noticeably better than the small E2B and E4B. Vireo also runs Qwen 3.5, Qwen 3.8 27B and
-Muse Glimmer 30B.
+work the same way. Muse Glimmer 1.5 30B is Meta's dense 30B reasoning model, paired with
+Meta's DFlash-2 speculative drafter. For agent jobs on your own files, models from Gemma 4
+12B up do noticeably better than the small E2B and E4B. Vireo also runs Qwen 3.5 and
+Qwen 3.8 27B.
 
 ## Getting started
 
@@ -199,28 +209,20 @@ Muse Glimmer 30B.
 2. Open Vireo. Setup recommends a model for your Mac and downloads it.
 3. Ask a question, or give it a job. Attach files with **+** or by dragging them in.
 
-### Coming from Vireo 0.9
+### Upgrading from Vireo 0.9 or 0.10
 
-Vireo updates itself to 0.9.1 like any other update. The first time 0.9.1 opens, it
-copies your chats, memories, skills, approvals and settings across, and doesn't
-change anything in 0.9's folder. Your GGUF models stay in your model list. MLX
-models aren't supported any more; download the GGUF version of the model from the
-app instead.
+Upgrading from Vireo 0.9.x or 0.10.0 keeps your chats, memories, skills, approvals and
+settings. If you're coming from 0.9.0, Vireo copies your data across without touching
+0.9's folder, and **Settings › Advanced › Files from Vireo 0.9** moves your GGUF models
+into Vireo's folder and puts the rest of 0.9's files in the Trash. MLX models aren't
+supported; download the GGUF version from the app instead.
 
-When everything's there, **Settings › Advanced › Files from Vireo 0.9** moves your
-GGUF models into Vireo's folder and puts the rest of 0.9's files in the Trash.
+**Not in 1.0, coming later:**
 
-**Not in 0.9.1:**
-
-- **Coming back in a later update:** attaching pictures (Syrinx can't see images yet),
-  watched folders and document search, the daily briefing, and MCP servers.
-- **Removed:** MLX models, Apple's on-device model, mail triage, the search-service API
-  keys (web search works without one), the iPhone and iPad companion apps, using Vireo
-  on this Mac from another device, the Compare window, and skill suggestions after
-  long tasks.
-- **Scheduled tasks** made in 0.9 aren't carried over. Ask Vireo to set them up again.
-
-The full list is in the [0.9.1 release notes](../../releases/tag/v0.9.1).
+- Direct image attachments in chat (Syrinx does not have vision input yet, though Vireo can
+  read text from local images and scanned PDFs with on-device OCR), indexed document search
+  across watched folders (folder-triggered scheduled tasks work today), the daily briefing,
+  and MCP servers.
 
 ## Updates
 
@@ -235,8 +237,8 @@ signed, and checked before it's installed.
 
 An assistant answers. An agent does the work. Ask Vireo about a folder of invoices
 and it can read each one, check them against your policy, add up the totals, log
-them in your spreadsheet and draft the emails, showing each step as it goes. It
-still asks before it changes anything.
+them in your spreadsheet and draft the emails in Apple Mail, showing each step as it goes.
+It still asks before it changes anything.
 
 </details>
 
@@ -250,10 +252,12 @@ songbird's voice box; a vireo is a songbird.
 </details>
 
 <details>
-<summary><strong>Will it change my files without asking?</strong></summary>
+<summary><strong>Will it change my files or send emails without asking?</strong></summary>
 
 No. Writing, moving and deleting files, running commands, changing your calendar and
-sending messages all wait for your approval. You can choose "Don't ask again" for
+sending Messages all wait for your approval (individually or in a batch confirmation sheet).
+When you ask Vireo to draft an email, it opens an unsent compose window in Apple Mail for
+you to review — it never sends emails on its own. You can choose "Don't ask again" for
 some kinds of change, but deleting files, running commands and Shortcuts always ask.
 **Undo this run** puts back any files a job changed, and deleted files go to the Trash.
 
@@ -262,7 +266,7 @@ some kinds of change, but deleting files, running commands and Shortcuts always 
 <details>
 <summary><strong>Does it work offline?</strong></summary>
 
-Yes. Once a model is downloaded, chats and agent jobs work with no internet
+Yes. Once a model is downloaded, chats, agent jobs and on-device OCR work with no internet
 connection. Only web searches, model downloads and update checks need to go online.
 
 </details>
@@ -270,7 +274,7 @@ connection. Only web searches, model downloads and update checks need to go onli
 <details>
 <summary><strong>Does it work on an Intel Mac?</strong></summary>
 
-No. Running models locally needs Apple silicon (M1 or later).
+No. Running models locally needs Apple silicon (M1 or later) and macOS 15 (Sequoia) or later.
 
 </details>
 
@@ -286,7 +290,7 @@ models; others are hidden from the model picker.
 <details>
 <summary><strong>What about Windows, iPhone and iPad?</strong></summary>
 
-A new Windows app on Syrinx is on the way. The old Windows client (0.7.5) only works
+A native Windows app on Syrinx is coming next. The legacy Windows client (0.7.5) only works
 with Vireo 0.9 and earlier. The iPhone and iPad companion apps were retired with 0.9.1.
 
 </details>
@@ -298,10 +302,9 @@ running models on a Mac, streaming replies, tools, and connecting other devices.
 Along the way it grew into the app I wanted to use every day, then into an agent
 that can take real work off my plate, and now it runs on an engine of its own.
 
-It's made by one person at Invurse Studio in Canada, and it's still early. It's also
-signed and notarized by Apple, updates itself safely, and never collects your data.
-If something's rough or you have an idea, [let me know](#feedback). Feedback is how
-it gets better.
+It's made by one person at Invurse Studio in Canada. It's signed and notarized by Apple,
+updates itself safely, and never collects your data. If something's rough or you have an
+idea, [let me know](#feedback). Feedback is how it gets better.
 
 I used Claude, Anthropic's AI, along the way to find bugs, review code, and implement
 fixes and polish.
