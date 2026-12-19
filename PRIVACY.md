@@ -1,6 +1,6 @@
 # Vireo privacy policy
 
-_Last updated November 19, 2026, for Vireo 0.9.1._
+_Last updated December 19, 2026, for Vireo 1.0.0._
 
 Vireo (formerly InvurseChat) is made by Invurse Studio. It runs AI models on your own Mac, and
 it's built so that your conversations stay with you.
@@ -41,15 +41,22 @@ usage information, and has no servers that could.
   it searches your chats on your Mac.
 - **Skills** are files on your Mac. The assistant saves or changes one only when
   you ask and approve it.
-- **Contacts** are read only to find the number or address of someone you ask
-  the assistant to message, once you allow access in macOS.
+- **Contacts** are read only to find the email address or phone number of someone
+  you ask the assistant to email or message by name, once you allow access in macOS.
 - **Messages** are sent only when you ask the assistant to message someone. It
   shows you the message and asks first, unless you chose "Don't ask again" for
   messages. They go from your own Messages account, like any message you send.
-- **Your screen.** When you ask about what's on screen, the assistant reads it
-  with Apple's on-device text recognition. It asks first, unless you chose
-  "Don't ask again", and needs macOS's Screen Recording permission. The image
-  isn't saved or sent anywhere; the text it reads becomes part of that chat.
+- **Mail drafts.** When you ask the assistant to draft an email, it opens an
+  unsent compose window in Apple Mail (using macOS Automation once you allow
+  access) with the recipient, subject, body and any attachments you asked for.
+  Vireo never sends emails automatically; you review and send them in Mail.
+- **Your screen and scanned files (OCR).** When you ask about what's on screen,
+  the assistant reads it with Apple's on-device text recognition (Vision). It
+  asks first, unless you chose "Don't ask again", and needs macOS's Screen
+  Recording permission. When you ask the assistant to read a scanned PDF or
+  local image file (such as a receipt or screenshot), it also extracts text
+  locally on your Mac with Apple Vision. Images aren't saved or sent anywhere;
+  the extracted text becomes part of that chat.
 - **Shell commands and Shortcuts** run only when you ask, and the assistant asks
   before each one. A command or shortcut can do anything it was built to do,
   including going online, and Vireo can't undo it.
@@ -68,7 +75,7 @@ Vireo connects to the internet only for these things:
 
 | When | Service | What it receives |
 | --- | --- | --- |
-| The app checks for updates (about once a day if you allow it, or when you choose Check for Updates) | GitHub, where releases are published | A normal download request, which names the app and its version |
+| The app checks for updates (every 6 hours if you allow automatic checks, or when you choose Check for Updates) | GitHub, where releases are published | A normal download request, which names the app and its version |
 | You download or search for a model | Hugging Face | The name of the model or search |
 | A request needs the web (for example, you ask about current events) | DuckDuckGo, with Bing as a fallback | The search words |
 | The assistant opens a web page | That website | A normal page request |
