@@ -128,7 +128,7 @@ Everything else in [0.9.5](https://github.com/InvurseStudio/Vireo-app/releases/t
 
 A Mac with Apple silicon (M1 or later) and macOS 14 or later. Qwen 4 35B needs 64 GB of memory or more, its smaller version 48 GB. Inkling 2 Mini needs 48 GB, its smaller version 32 GB. Gemma 4 31B needs 32 GB, 26B 24 GB and 12B 16 GB.
 ]]></description>
-            <enclosure url="https://github.com/InvurseStudio/Vireo-app/releases/download/v1.0.0/Vireo-0.10.0-arm64.dmg" length="10337156" type="application/octet-stream" sparkle:edSignature="Pdrn7ACVXoj/4BiyUgZuzbuKb194TX8Exei+1kjJNpV2xJ9fBe2438SCQDnmzQppnonqJOwMwaT42eVtohLjCg=="/>
+            <enclosure url="https://github.com/InvurseStudio/Vireo-app/releases/download/v0.10.0/Vireo-0.10.0-arm64.dmg" length="10337156" type="application/octet-stream" sparkle:edSignature="Pdrn7ACVXoj/4BiyUgZuzbuKb194TX8Exei+1kjJNpV2xJ9fBe2438SCQDnmzQppnonqJOwMwaT42eVtohLjCg=="/>
         </item>
     </channel>
 </rss>
