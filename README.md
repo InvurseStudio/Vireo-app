@@ -5,39 +5,42 @@
 <h1 align="center">Vireo</h1>
 
 <p align="center">
-  <strong>The private AI agent that does real work on your Mac.</strong><br>
+  <strong>The private AI agent that does real work on your Mac or Windows PC.</strong><br>
   Hand it a job, not just a question. It works through your files, plans the steps,<br>
   checks its work and asks before it changes anything.<br>
-  Open models like Gemma 4, Qwen 4, Inkling 2 Mini and Muse Glimmer 1.5, on Vireo's own engine, Syrinx. Nothing leaves your Mac.
+  Open models like Gemma 4, Qwen 4, Inkling 2 Mini and Muse Glimmer 1.5, on Vireo's own engine, Syrinx. Nothing leaves your computer.
 </p>
 
 <p align="center">
   <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/InvurseStudio/Vireo-app?label=latest&color=5B4FD6&style=flat-square" alt="Latest release"></a>
-  <img src="https://img.shields.io/badge/macOS-15%2B-17171C?logo=apple&logoColor=white&style=flat-square" alt="macOS 15 or later">
-  <img src="https://img.shields.io/badge/Apple%20Silicon-M1%20or%20later-17171C?logo=apple&logoColor=white&style=flat-square" alt="Apple Silicon">
+  <img src="https://img.shields.io/badge/macOS-15%2B%20(Apple%20Silicon)-17171C?logo=apple&logoColor=white&style=flat-square" alt="macOS 15 or later (Apple Silicon)">
+  <img src="https://img.shields.io/badge/Windows-10%2F11%20(NVIDIA%20RTX)-17171C?logo=windows&logoColor=white&style=flat-square" alt="Windows 10/11 (NVIDIA RTX)">
   <img src="https://img.shields.io/badge/engine-Syrinx-5B4FD6?style=flat-square" alt="Engine: Syrinx">
   <img src="https://img.shields.io/badge/made%20in-Canada%20%F0%9F%8D%81-C9C1FF?style=flat-square" alt="Made in Canada">
 </p>
 
 <p align="center">
   <a href="../../releases/latest"><img src="https://img.shields.io/badge/Download%20for%20Mac-5B4FD6?logo=apple&logoColor=white&style=for-the-badge" alt="Download for Mac"></a>
+  <a href="../../releases/latest"><img src="https://img.shields.io/badge/Download%20for%20Windows-2B9A6E?logo=windows&logoColor=white&style=for-the-badge" alt="Download for Windows"></a>
 </p>
 
 ---
 
 ## Latest: Vireo 1.0.0
 
-Vireo 1.0.0 is the first full release for Mac. It adds on-device OCR for scanned PDFs and
-receipts, unsent Apple Mail drafts, `.eml` email reading, batch approvals, cleaner native
-PDF creation, and **Muse Glimmer 1.5 30B** with Meta's DFlash-2 speculative drafter — alongside
-pre-1.0 reliability polish across Chat, Quick Ask, and Syrinx. Across 89 office and everyday
-tasks, Muse Glimmer 1.5 30B and Gemma 4 31B both score **89/89 (100%)**, and all 11 tested
-models average **98.0%** with zero server errors.
+Vireo 1.0.0 is the first full release for **Mac and Windows**. On Mac, it adds on-device OCR
+for scanned PDFs and receipts, unsent Apple Mail drafts, `.eml` email reading, batch
+approvals, cleaner native PDF creation, and **Muse Glimmer 1.5 30B** with Meta's DFlash-2
+speculative drafter — across 89 office and everyday tasks, Muse Glimmer 1.5 30B and Gemma 4
+31B both score **89/89 (100%)**, and all 11 tested models average **98.0%** with zero server
+errors. On Windows, Vireo 1.0.0 ships as a signed native WinUI 3 app with Syrinx's CUDA
+engine, automatic companion drafter downloads, on-device Windows OCR, full Office/PDF/`.eml`
+tools, batch approvals, Undo, and the local OpenAI-compatible API.
 [Release notes](../../releases/tag/v1.0.0).
 
 ## An agent, not just a chat window
 
-Give Vireo a job and it gets on with it. It reads your files, uses tools on your Mac,
+Give Vireo a job and it gets on with it. It reads your files, uses tools on your computer,
 works through each step and comes back with the work done, not just an answer.
 
 - *"Process the November invoices in Finance and log them in the tracker."*
@@ -73,15 +76,16 @@ when a private link is opened on your Mac. Changes it wants to make still wait f
 <td width="50%" valign="top">
 
 ### 🔒 Private by design
-The model runs on your Mac and your chats are saved there. No account, no cloud,
+The model runs on your Mac or PC and your chats are saved there. No account, no cloud,
 no analytics. Nothing to sign up for.
 
 </td>
 <td width="50%" valign="top">
 
 ### ⚡ Its own engine
-Syrinx runs models straight on your Mac's GPU, tuned for the models Vireo
-recommends, with automatic speculative drafting. One small app, nothing else to install.
+Syrinx runs models straight on your GPU (Metal on Mac, CUDA on NVIDIA RTX), tuned for
+the models Vireo recommends, with automatic speculative drafting. One installer, nothing
+else to install.
 
 </td>
 </tr>
@@ -90,18 +94,17 @@ recommends, with automatic speculative drafting. One small app, nothing else to 
 
 ### 🔎 Pick your model
 Gemma 4, Qwen 3.5, Qwen 4, Inkling 2 Mini and Muse Glimmer 1.5 are tested and tuned for
-agent work. Gemma 4 12B runs on a Mac with 16 GB, Inkling, Muse Glimmer 1.5 and Gemma 4 31B
-need 32 GB, Qwen 4 48 GB. Search Hugging Face from the app for other GGUF models, see at a
-glance whether one fits your Mac, or add a folder of models you already have, such as an LM
+agent work. Search Hugging Face from the app for other GGUF models, see at a glance
+whether one fits your machine, or add a folder of models you already have, such as an LM
 Studio library.
 
 </td>
 <td valign="top">
 
 ### 📎 Works with your files
-Word, Excel, PowerPoint, Pages, Numbers, Keynote, PDFs, `.eml` emails, scanned receipts and
-text. It reads them (including on-device OCR), fills Word and Pages templates, updates
-spreadsheets, drafts unsent Apple Mail emails, and creates documents, PDFs and slide decks.
+Word, Excel, PowerPoint, PDFs, `.eml` emails, scanned receipts and text (plus Pages,
+Numbers, Keynote and unsent Apple Mail drafts on Mac). It reads them with on-device OCR,
+fills templates, updates spreadsheets, and creates documents, PDFs and slide decks.
 
 </td>
 </tr>
@@ -117,7 +120,7 @@ run** puts back any files it changed.
 <td valign="top">
 
 ### 🧩 Works with your other apps
-Other apps on your Mac can use your model through an OpenAI-compatible API at
+Other apps on your computer can use your model through an OpenAI-compatible API at
 `http://localhost:3000/v1` (including tool calling), like they would OpenAI or LM Studio.
 It's off until you turn it on in Settings › Developer.
 
@@ -133,7 +136,7 @@ reminders. Hand off routine jobs to run on a schedule or when new files arrive.
 </td>
 <td valign="top">
 
-### ✨ Quick Ask, from any app
+### ✨ Quick Ask, from any app *(Mac)*
 A small panel over whatever you're doing, plus the menu bar, Services (*Ask / Summarize /
 Rewrite with Vireo*) and Shortcuts actions — starting your local model automatically if
 it's stopped.
@@ -173,31 +176,32 @@ tasks (98.0%)** with **0 server errors**. Earlier reports:
 
 ## Download
 
-Grab the latest version from the **[Releases page](../../releases/latest)**. Each
-release is a single file: `Vireo-<version>-arm64.dmg`.
+Grab the latest version from the **[Releases page](../../releases/latest)**:
 
-Vireo needs a Mac with Apple silicon (M1 or later) and **macOS 15 (Sequoia) or later**.
+- **Mac:** `Vireo-<version>-arm64.dmg` — Apple silicon (M1 or later) and **macOS 15 (Sequoia) or later**.
+- **Windows:** `Vireo-<version>-x64-Setup.exe` — **Windows 10 (2004+) or Windows 11** (x64) with an **NVIDIA RTX 20-series or newer GPU** (CUDA, driver R570 / early 2025 or newer; no separate CUDA Toolkit or VC++ Redistributable needed). Windows PCs without an NVIDIA GPU can still connect to Vireo running on a Mac.
 
 ### Which model?
 
-The first time you open Vireo it looks at your Mac's memory and recommends a model.
-These are the ones Vireo is tested and tuned on:
+On Mac, Setup recommends a model for your unified memory; on Windows, **Settings › Models**
+shows at a glance what fits your GPU's VRAM. These are the models Vireo is tested and tuned on:
 
-| Model | Download |
-| --- | --- |
-| Gemma 4 E2B | ~3.3 GB |
-| Gemma 4 E4B | ~5.2 GB |
-| Gemma 4 12B, for 16 GB Macs | ~7.0 GB |
-| Gemma 4 26B, for 24 GB Macs | ~14.4 GB |
-| Muse Glimmer 1.5 30B, for 32 GB Macs | ~15.7 GB |
-| Inkling 2 Mini (smaller), for 32 GB Macs | ~17.6 GB |
-| Gemma 4 31B, for 32 GB Macs | ~17.7 GB |
-| Inkling 2 Mini, for 48 GB Macs | ~22.9 GB |
-| Qwen 4 35B (smaller), for 48 GB Macs | ~36.2 GB |
-| Qwen 4 35B, for 64 GB Macs | ~50.9 GB |
+| Model | Download | Mac memory | Windows VRAM |
+| --- | --- | --- | --- |
+| Gemma 4 E2B | ~3.3 GB | 8 GB+ | 6 GB+ |
+| Gemma 4 E4B | ~5.2 GB | 12 GB+ | 8 GB+ |
+| Gemma 4 12B | ~7.0 GB | 16 GB+ | 12 GB+ |
+| Gemma 4 26B | ~14.4 GB | 24 GB+ | 16 GB+ |
+| Muse Glimmer 1.5 30B | ~15.7 GB | 32 GB+ | 24 GB+ |
+| Inkling 2 Mini (smaller) | ~17.6 GB | 32 GB+ | 24 GB+ (or 16 GB + 32 GB RAM) |
+| Gemma 4 31B | ~17.7 GB | 32 GB+ | 24 GB+ |
+| Inkling 2 Mini | ~22.9 GB | 48 GB+ | 32 GB+ (or 16–24 GB + 32 GB RAM) |
+| Qwen 4 35B (smaller) | ~36.2 GB | 48 GB+ | 48 GB+ |
+| Qwen 4 35B | ~50.9 GB | 64 GB+ | 64 GB+ |
 
 Inkling 2 Mini is Thinking Machines' mixture-of-experts model: 26B in all, with only
-3.4B working on each word, so it's quick for its size. Qwen 4 35B-A3B and Gemma 4 26B
+3.4B working on each word, so it's quick for its size — and on Windows it automatically
+spills overflow experts to system RAM on 16 GB cards. Qwen 4 35B-A3B and Gemma 4 26B
 work the same way. Muse Glimmer 1.5 30B is Meta's dense 30B reasoning model, paired with
 Meta's DFlash-2 speculative drafter. For agent jobs on your own files, models from Gemma 4
 12B up do noticeably better than the small E2B and E4B. Vireo also runs Qwen 3.5 and
@@ -205,9 +209,17 @@ Qwen 3.8 27B.
 
 ## Getting started
 
+**On Mac**
+
 1. Open the DMG and drag **Vireo** to **Applications**.
 2. Open Vireo. Setup recommends a model for your Mac and downloads it.
 3. Ask a question, or give it a job. Attach files with **+** or by dragging them in.
+
+**On Windows**
+
+1. Run `Vireo-1.0.0-x64-Setup.exe` (installs per-user with no admin prompt required).
+2. Open **Vireo** from the Start menu, open **Settings › Models**, and download a model (its companion drafter downloads automatically alongside it).
+3. Click **Start** and start chatting — or pair with Vireo on your Mac under **Settings › Mac connection**.
 
 ### Upgrading from Vireo 0.9 or 0.10
 
@@ -226,9 +238,11 @@ supported; download the GGUF version from the app instead.
 
 ## Updates
 
-Vireo checks for new versions and installs them for you (you can turn this off in
-Settings, or choose **Vireo › Check for Updates…** at any time). Every update is
-signed, and checked before it's installed.
+- **Mac:** Vireo checks for new versions and installs them for you (you can turn this off in
+  Settings, or choose **Vireo › Check for Updates…** at any time). Every update is signed,
+  notarized, and verified before it's installed.
+- **Windows:** Vireo checks GitHub Releases for newer signed installers and lets you download
+  them from the main window or **Settings › About** (you can turn automatic checks off there).
 
 ## FAQ
 
@@ -245,9 +259,9 @@ It still asks before it changes anything.
 <details>
 <summary><strong>What is Syrinx?</strong></summary>
 
-Vireo's own engine: the part that runs the model on your Mac's GPU. It's written in
-Rust and built for Vireo and its models, and it comes with Vireo. A syrinx is a
-songbird's voice box; a vireo is a songbird.
+Vireo's own engine: the part that runs the model on your GPU (Metal on Apple silicon, CUDA
+on NVIDIA RTX). It's written in Rust and built for Vireo and its models, and it comes with
+Vireo. A syrinx is a songbird's voice box; a vireo is a songbird.
 
 </details>
 
@@ -256,10 +270,11 @@ songbird's voice box; a vireo is a songbird.
 
 No. Writing, moving and deleting files, running commands, changing your calendar and
 sending Messages all wait for your approval (individually or in a batch confirmation sheet).
-When you ask Vireo to draft an email, it opens an unsent compose window in Apple Mail for
-you to review — it never sends emails on its own. You can choose "Don't ask again" for
+When you ask Vireo to draft an email on Mac, it opens an unsent compose window in Apple Mail
+for you to review — it never sends emails on its own. You can choose "Don't ask again" for
 some kinds of change, but deleting files, running commands and Shortcuts always ask.
-**Undo this run** puts back any files a job changed, and deleted files go to the Trash.
+**Undo this run** puts back any files a job changed, and deleted files go to the Trash (Mac)
+or Recycle Bin (Windows).
 
 </details>
 
@@ -290,8 +305,9 @@ models; others are hidden from the model picker.
 <details>
 <summary><strong>What about Windows, iPhone and iPad?</strong></summary>
 
-A native Windows app on Syrinx is coming next. The legacy Windows client (0.7.5) only works
-with Vireo 0.9 and earlier. The iPhone and iPad companion apps were retired with 0.9.1.
+Vireo 1.0.0 is available for **Windows** (10/11 x64 with an NVIDIA RTX 20-series or newer
+GPU, or paired with Vireo on a Mac). The legacy Windows client (0.7.5) only works with
+Vireo 0.9 and earlier. The iPhone and iPad companion apps were retired with 0.9.1.
 
 </details>
 
@@ -300,11 +316,13 @@ with Vireo 0.9 and earlier. The iPhone and iPad companion apps were retired with
 Vireo is my first major app. I started it to learn how local AI really works:
 running models on a Mac, streaming replies, tools, and connecting other devices.
 Along the way it grew into the app I wanted to use every day, then into an agent
-that can take real work off my plate, and now it runs on an engine of its own.
+that can take real work off my plate, and now it runs on an engine of its own across
+Mac and Windows.
 
-It's made by one person at Invurse Studio in Canada. It's signed and notarized by Apple,
-updates itself safely, and never collects your data. If something's rough or you have an
-idea, [let me know](#feedback). Feedback is how it gets better.
+It's made by one person at Invurse Studio in Canada. It's signed and notarized by Apple
+on Mac, signed with Microsoft Azure Artifact Signing on Windows, and never collects your
+data. If something's rough or you have an idea, [let me know](#feedback). Feedback is how
+it gets better.
 
 I used Claude, Anthropic's AI, along the way to find bugs, review code, and implement
 fixes and polish.
