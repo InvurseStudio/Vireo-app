@@ -1,6 +1,6 @@
 # Vireo privacy policy
 
-_Last updated December 23, 2026, for Vireo 1.0.0 (Mac and Windows)._
+_Last updated December 23, 2026, for Vireo 1.0.1 (Mac and Windows)._
 
 Vireo (formerly InvurseChat) is made by Invurse Studio. It runs AI models on your own Mac or
 Windows PC, and it's built so that your conversations stay with you.
@@ -74,8 +74,9 @@ Vireo connects to the internet only for these things:
 | --- | --- | --- |
 | The app checks for updates (if automatic checks are on, or when you choose Check for Updates) | GitHub, where releases are published | A normal HTTPS request to the release feed / GitHub Releases API, naming the app and its version |
 | You download or search for a model | Hugging Face | The name of the model or search |
-| A request needs the web (for example, you ask about current events) | DuckDuckGo, with Bing as a fallback | The search words |
-| The assistant opens a web page | That website | A normal page request |
+| A request needs the web (for example, you ask about current events) | DuckDuckGo (web search and instant answers), with Bing as a fallback | The search words |
+| You ask for the weather | Open-Meteo, with `wttr.in` as a fallback | The city name you asked about (or, if no city is named, an IP-based area lookup via `wttr.in` so local weather can be estimated) |
+| The assistant opens a web page | That website | A normal page request (if a page blocks plain requests or needs JavaScript, Vireo may load it in a private, in-memory web view — WebKit on Mac, InPrivate WebView2 on Windows — that stores no cookies or history) |
 
 These services have their own privacy policies. The app never sends your chat
 history to them, only what the request needs.
