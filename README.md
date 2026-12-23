@@ -26,17 +26,18 @@
 
 ---
 
-## Latest: Vireo 1.0.0
+## Latest: Vireo 1.0.1
 
-Vireo 1.0.0 is the first full release for **Mac and Windows**. On Mac, it adds on-device OCR
-for scanned PDFs and receipts, unsent Apple Mail drafts, `.eml` email reading, batch
-approvals, cleaner native PDF creation, and **Muse Glimmer 1.5 30B** with Meta's DFlash-2
-speculative drafter — across 89 office and everyday tasks, Muse Glimmer 1.5 30B and Gemma 4
-31B both score **89/89 (100%)**, and all 11 tested models average **98.0%** with zero server
-errors. On Windows, Vireo 1.0.0 ships as a signed native WinUI 3 app with Syrinx's CUDA
-engine, automatic companion drafter downloads, on-device Windows OCR, full Office/PDF/`.eml`
-tools, batch approvals, Undo, and the local OpenAI-compatible API.
-[Release notes](../../releases/tag/v1.0.0).
+Vireo 1.0.1 (**Mac and Windows**) upgrades web search, live weather, and online research —
+all with no accounts or search API keys required. Asking for the weather returns live current
+conditions and a 7-day forecast via Open-Meteo (with `wttr.in` fallback), `search_web`
+combines DuckDuckGo Instant Answers with host-deduplicated results and Bing blending,
+`fetch_url` automatically falls back to a private, in-memory web view (`WKWebView` on Mac,
+InPrivate `WebView2` on Windows) for blocked or JS-heavy sites, and parallel web calls run
+concurrently. On Windows, 1.0.1 also adds **Muse Glimmer 1.5 30B** with automatic DFlash-2
+speculative drafting, auto-start on send, hardened WebView2 SSRF checks, and Settings/Preview
+parity with Mac.
+[Release notes](../../releases/tag/v1.0.1).
 
 ## An agent, not just a chat window
 
@@ -217,7 +218,7 @@ Qwen 3.8 27B.
 
 **On Windows**
 
-1. Run `Vireo-1.0.0-x64-Setup.exe` (installs per-user with no admin prompt required).
+1. Run `Vireo-1.0.1-x64-Setup.exe` (installs per-user with no admin prompt required).
 2. Open **Vireo** from the Start menu, open **Settings › Models**, and download a model (its companion drafter downloads automatically alongside it).
 3. Click **Start** and start chatting — or pair with Vireo on your Mac under **Settings › Mac connection**.
 
@@ -305,7 +306,7 @@ models; others are hidden from the model picker.
 <details>
 <summary><strong>What about Windows, iPhone and iPad?</strong></summary>
 
-Vireo 1.0.0 is available for **Windows** (10/11 x64 with an NVIDIA RTX 20-series or newer
+Vireo is available for **Windows** (10/11 x64 with an NVIDIA RTX 20-series or newer
 GPU, or paired with Vireo on a Mac). The legacy Windows client (0.7.5) only works with
 Vireo 0.9 and earlier. The iPhone and iPad companion apps were retired with 0.9.1.
 

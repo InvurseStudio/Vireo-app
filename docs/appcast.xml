@@ -3,64 +3,36 @@
     <channel>
         <title>Vireo</title>
         <item>
-            <title>1.0.0</title>
-            <pubDate>Sat, 19 Dec 2026 11:16:10 -0500</pubDate>
+            <title>1.0.1</title>
+            <pubDate>Wed, 23 Dec 2026 16:34:01 -0500</pubDate>
             <link>https://github.com/InvurseStudio/Vireo-app</link>
-            <sparkle:version>838</sparkle:version>
-            <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
+            <sparkle:version>843</sparkle:version>
+            <sparkle:shortVersionString>1.0.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[## Vireo 1.0.0
+            <description sparkle:format="markdown"><![CDATA[## Vireo 1.0.1
 
-Vireo 1.0.0 is the first full release of Vireo for Mac, running open-weight models locally on your Mac's GPU with Syrinx — our Rust inference engine and agent server. Everything stays on your Mac: no cloud, no accounts, no analytics. (Windows is coming next.)
+Vireo 1.0.1 (Mac and Windows) makes web search, live weather, and online research much more reliable — all with no accounts or search API keys required.
 
-### Tested on real work
+### What's new
 
-Every model below ran all four test suites on a MacBook Pro with M5 Max and 128 GB: a month of synthetic office work (Aurelia Full, 32 tasks), its 14-task quick suite, 29 everyday tasks (chat, coding, research, writing and honesty), and the new 14-task Office Lite suite (spreadsheets, templates, date math, slide decks and on-device receipt OCR) — **89 tasks in all**. Grading is strict pass/fail: a task counts only when every check passes.
-
-| Model (download) | Aurelia Full (32) | Quick (14) | Everyday (29) | Office Lite (14) | All 89 tasks | Writes |
-| --- | --- | --- | --- | --- | --- | --- |
-| Muse Glimmer 1.5 30B, 15.7 GB | 32 | 14 | 29 | 14 | **89 (100%)** | 56 tok/s |
-| Gemma 4 31B, 17.7 GB | 32 | 14 | 29 | 14 | **89 (100%)** | 48 tok/s |
-| Inkling 2 Mini (smaller), 17.6 GB | 31 | 14 | 29 | 14 | 88 (99%) | 80 tok/s |
-| Inkling 2 Mini, 22.9 GB | 32 | 13 | 29 | 14 | 88 (99%) | 69 tok/s |
-| Qwen 4 35B (smaller), 36.2 GB | 31 | 14 | 28 | 14 | 87 (98%) | 122 tok/s |
-| Qwen 4 35B, 50.9 GB | 32 | 14 | 27 | 14 | 87 (98%) | 116 tok/s |
-| Gemma 4 12B, 7.0 GB | 30 | 14 | 29 | 14 | 87 (98%) | 102 tok/s |
-| Gemma 4 26B, 14.4 GB | 28 | 13 | 29 | 14 | 84 (94%) | 170 tok/s |
-
-Gemma 4 12B at 6 bits scored 87/89 (98%, 92 tok/s), Gemma 4 31B at 6 bits scored 87/89 (98%, 43 tok/s) and Gemma 4 26B at 6 bits scored 86/89 (97%, 153 tok/s). Every tested model swept **14/14 (100%)** on Office Lite. Across all 44 Mac runs, models passed **959 of 979 tasks (98.0%)** with **0 server errors**.
-
-### What's new since 0.10.0
-
-#### Models & engine
-- **Muse Glimmer 1.5 30B with DFlash-2 drafting:** Meta's 30B dense reasoning model (`INT4-Q4_K`, 15.7 GB, for Macs with 32 GB or more) joins the featured catalog, paired automatically with Meta's DFlash-2 speculative drafter for fast tool use and coding — sweeping **89/89 (100%)** across all four test suites.
-- **Syrinx engine updates:** Zero-copy BF16 safetensors loading for Gemma 4 checkpoints, low-memory concurrent speculative drafting for multi-slot serving, safer isolated document conversion via macOS `textutil` (with file-size guards for large PDFs and rich-text files), timed AppleScript guards for iWork exports, local-time date handling for prompts and chat search, and automatic Homebrew Git detection on Macs without Xcode Command Line Tools.
-
-#### Tools & workflows
-- **On-device OCR for scanned PDFs and images:** Vireo reads text from scanned PDFs, receipts, screenshots and photos locally using Apple Vision — no image ever leaves your Mac.
-- **Unsent Apple Mail drafts:** Ask Vireo to draft an email (with optional attachments and automatic Contacts email lookup) and it opens a compose window in Apple Mail for you to review and send. It never sends email on its own.
-- **Saved emails (`.eml`):** Read `.eml` files and inspect their attachments directly in a chat.
-- **Batch approvals:** Multi-step changes can be reviewed together in a single confirmation sheet instead of approving each action one by one.
-- **Cleaner PDF output:** Created PDFs render natively from structured HTML/Markdown with proper headings, tables and formatting.
-
-#### Mac reliability & UX polish
-- **Model discovery & setup:** Fixed model discovery and drafter lookup for nested subfolder downloads (including Inkling 2 Mini, Qwen 4 35B and Muse Glimmer 1.5), increased library scan depth, and improved first-run setup layout, low-storage handling and offline download feedback.
-- **Automatic start on send:** Sending from Chat, Quick Ask, or macOS Services (*Ask / Summarize / Rewrite with Vireo*) starts the local model automatically when stopped, or prompts you to pick a model if none is installed.
-- **Responsive controls:** Clicking **Stop** cancels in-flight prompt prefill and tools immediately; retrying a failed message reuses your original prompt cleanly; replies only post notifications when Vireo is in the background; scrolling up during streaming is no longer pulled back to the bottom.
-- **Safer server & tool boundaries:** Changing the engine port in Settings no longer disrupts the currently running server before restart, remote server connections no longer expose local Calendar or Reminders reads, and exported support reports now include `syrinx-server` crash logs while redacting pairing codes.
+- **Live weather that actually works.** Asking "What's the weather?" or checking the forecast for any city now returns structured current conditions and a 7-day forecast in °C and °F via Open-Meteo (with `wttr.in` fallback). If you don't name a city, Vireo estimates your area from your connection, tells you it did, and offers to check a specific city.
+- **Better free web search for research.** `search_web` now runs DuckDuckGo Instant Answers alongside web search for quick factual summaries, returns up to 8 deduplicated results (capped at 2 per domain so one site doesn't crowd out the list), blends in Bing results when DuckDuckGo is sparse, and guides the assistant to open promising pages instead of repeating searches.
+- **Reads modern and JavaScript-heavy web pages.** `fetch_url` uses updated browser headers, extracts page titles, meta descriptions, and JSON-LD article data, handles nested navigation and hidden HTML blocks cleanly, and now automatically falls back to a private, in-memory web view (`WKWebView` on Mac, InPrivate `WebView2` on Windows — no saved cookies or history, public internet addresses only) when a site blocks plain requests or needs JavaScript to render.
+- **Faster multi-source research.** When the assistant opens several web pages or runs multiple searches in one step, they now run concurrently instead of one at a time.
+- **Clearer tool guidance & engine sizing.** Live chats get focused instructions for using web search and trying alternative sources when a site blocks access (leaving offline benchmarks unchanged), and Gemma 4's automatic context sizing now accounts for sliding-window KV rings accurately.
 
 ### Good to know
 
-- Images still can't be attached directly to a chat (Syrinx does not have vision input yet), though the assistant can extract text from local image files and scanned PDFs with on-device OCR.
-- Inkling 2 Mini's earlier Q8_0 and IQ4_NL downloads keep working.
-- Upgrading from Vireo 0.9.x or 0.10.0 keeps your chats, memories, approvals, skills and settings.
+- Upgrading from Vireo 1.0.0 (or 0.9.x / 0.10.0 on Mac) keeps your chats, memories, approvals, skills and settings.
+- Everything else in [1.0.0](https://github.com/InvurseStudio/Vireo-app/releases/tag/v1.0.0) is unchanged.
 
 ### Requirements
 
-A Mac with Apple silicon (M1 or later) and **macOS 15 (Sequoia) or later**. Qwen 4 35B needs 64 GB of memory or more, its smaller version 48 GB. Inkling 2 Mini needs 48 GB, its smaller version 32 GB. Muse Glimmer 1.5 30B needs 32 GB. Gemma 4 31B needs 32 GB, 26B 24 GB and 12B 16 GB.
+- **Mac:** Apple silicon (M1 or later) and **macOS 15 (Sequoia) or later**.
+- **Windows:** **Windows 10 (2004+) or Windows 11** (x64) with an **NVIDIA RTX 20-series or newer GPU** (driver R570 / CUDA 12.8+ compatible), or any Windows PC paired with Vireo on a Mac.
 ]]></description>
-            <enclosure url="https://github.com/InvurseStudio/Vireo-app/releases/download/v1.0.0/Vireo-1.0.0-arm64.dmg" length="10619160" type="application/octet-stream" sparkle:edSignature="0/AeWbnpj9U03PB67xafT7AOkWzK5bt3nbk5LipxY3tXtkXCuxhxBE4eNP0FeHsz2gML+zgkGq9h6fXeFZxEDQ=="/>
+            <enclosure url="https://github.com/InvurseStudio/Vireo-app/releases/download/v1.0.1/Vireo-1.0.1-arm64.dmg" length="10658232" type="application/octet-stream" sparkle:edSignature="WrXDu2lZwFBKext93fwh0ar3wXYrqm225fBsQLfwX/gEu6ibZkKT4CbJ0K5TCEVj6Q7QKeA8caGMoClWMwlQAQ=="/>
         </item>
         <item>
             <title>0.10.0</title>
